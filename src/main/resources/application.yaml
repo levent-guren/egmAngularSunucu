@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      
+server:
+  port: 8080
+  ssl:
+    enabled: false
+    key-store: classpath:cert/localhost.p12
+    key-store-type: PKCS12
+    key-store-password: changeit
+    key-alias: localhost
+  http2:
+    enabled: true
+  servlet:
+      session:
+        cookie:
+          same-site: strict
+security:
+  jwt:
+    private-key-pem: classpath:sec/jwt_pkcs8.pem
+    public-key-pem: classpath:sec/jwt_pub.pem
+    ttl: 500
+
+  keystore:
+    path: classpath:sec/keystore.p12
+    alias: myalias
+    dbpass-alias: db.password
+    password: secret
